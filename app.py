@@ -1,4 +1,5 @@
-from flask import Flask, request, url_for, redirect, jsonify
+from flask import Flask, request, jsonify
+
 
 app = Flask(__name__)
 
