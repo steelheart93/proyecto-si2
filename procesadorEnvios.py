@@ -26,7 +26,7 @@ def enviar():
     data = {
         "id_client": "Cliente",
         "images": images,
-        "models": ["1", "2"]
+        "models": ["modelA", "modelB"]
     }
 
     try:

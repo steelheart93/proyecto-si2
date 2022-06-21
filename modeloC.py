@@ -45,7 +45,7 @@ def get_model(trainX, trainy, cantSalidas, epocasEntrenamiento=30, pixeles=128, 
 
 
 def save_model(model):
-    ruta = "models/modeloC.h5"
+    ruta = "models/modelC.h5"
     model.save(ruta)
 
     # Informe de estructura de la red

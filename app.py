@@ -15,7 +15,18 @@ def home():
 @app.route('/predict', methods=['POST'])
 def predict():
     data = request.json
-    return jsonify(data)
+
+    resultados = []
+
+    data["models"]
+
+    response = {
+        "state": "success",
+        "message": "Predictions made satisfactorily",
+        "results": resultados
+    }
+
+    return jsonify(response)
 
 
 if __name__ == '__main__':

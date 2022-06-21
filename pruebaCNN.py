@@ -130,6 +130,6 @@ def capturarImagen(cam, modelo, auto=0):
 
 # Main()
 # cam = 1  # 0 Local & 1 DroidCam.
-# capturarImagen(cam, "modeloC")
+# capturarImagen(cam, "modelC")
 
-pruebaUnitaria(4, 5, "modeloC")
+pruebaUnitaria(4, 5, "modelC")
