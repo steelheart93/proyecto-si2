@@ -1,3 +1,4 @@
+from unittest import result
 from flask import Flask, request, jsonify
 
 
@@ -15,10 +16,24 @@ def home():
 @app.route('/predict', methods=['POST'])
 def predict():
     data = request.json
+    models = data["models"]
+    images = data["images"]
 
     resultados = []
+    for m in models:
+        predictions = []
+        for img in images:
+            p = {
+                "class": "0",
+                "id_image": img["id"]
+            }
+            predictions.append(p)
 
-    data["models"]
+        resultado = {
+            "model_id": m,
+            "results": predictions
+        }
+        resultados.append(resultado)
 
     response = {
         "state": "success",

@@ -1,4 +1,5 @@
 import os
+from pprint import pprint
 from requests import post
 from procesadorBase64 import jpg_to_b64
 # from procesadorBase64 import b64_to_img
@@ -9,7 +10,7 @@ def enviar():
 
     paths = os.listdir('images')
     paths = list(map(lambda img: f'images/{img}', paths))
-    print(paths)
+    # print(paths)
 
     images = []
     for i in range(0, len(paths)):
@@ -33,7 +34,7 @@ def enviar():
         response = post(url, json=data)
 
         if response.status_code == 200:
-            print(response.json())
+            pprint(response.json())
         else:
             print("Error en el envio:", response)
     except Exception as e:
