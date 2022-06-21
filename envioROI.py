@@ -4,6 +4,8 @@ import shutil
 import cv2
 import numpy as np
 
+from procesadorEnvios import enviar
+
 
 def recortar(imagen, figura, id):
     img = imagen.copy()
@@ -84,6 +86,8 @@ def capturarImagen(cam):
         k = cv2.waitKey(5) & 0xFF
         if k == 27:
             break
+        elif k == 101:
+            enviar()
 
     video.release()
     cv2.destroyAllWindows()
