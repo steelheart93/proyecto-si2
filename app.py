@@ -1,8 +1,9 @@
-from unittest import result
 from flask import Flask, request, jsonify
 from clasificadorCNN import clasificarImagen
 
 
+import utils.transport
+import utils.session
 app = Flask(__name__)
 
 
