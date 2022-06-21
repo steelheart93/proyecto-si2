@@ -5,7 +5,7 @@ from procesadorBase64 import jpg_to_b64
 # from procesadorBase64 import b64_to_img
 
 
-def enviar():
+def enviar(models=["modelA", "modelB", "modelC"]):
     url = "http://localhost:5000/predict"
 
     paths = os.listdir('images')
@@ -27,7 +27,7 @@ def enviar():
     data = {
         "id_client": "Cliente",
         "images": images,
-        "models": ["modelA", "modelB"]
+        "models": models
     }
 
     try:
@@ -42,4 +42,4 @@ def enviar():
 
 
 # Descomentar para ejecutar directamente.
-enviar()
+# enviar()

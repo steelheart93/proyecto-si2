@@ -1,5 +1,6 @@
 from unittest import result
 from flask import Flask, request, jsonify
+from clasificadorCNN import clasificarImagen
 
 
 app = Flask(__name__)
@@ -24,7 +25,7 @@ def predict():
         predictions = []
         for img in images:
             p = {
-                "class": "0",
+                "class": clasificarImagen(img["content"], m, True),
                 "id_image": img["id"]
             }
             predictions.append(p)
