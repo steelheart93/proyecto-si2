@@ -5,8 +5,9 @@ from procesadorBase64 import jpg_to_b64
 # from procesadorBase64 import b64_to_img
 
 
-def enviar(models=["modelA", "modelB", "modelC"]):
+def enviar(models=["modelB"]):
     url = "http://localhost:5000/predict"
+    print("Consultando:", url)
 
     paths = os.listdir('images')
     paths = list(map(lambda img: f'images/{img}', paths))

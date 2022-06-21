@@ -87,7 +87,7 @@ def capturarImagen(cam):
         if k == 27:
             break
         elif k == 101:
-            enviar()
+            enviar(["modelA", "modelB", "modelC"])
 
     video.release()
     cv2.destroyAllWindows()
