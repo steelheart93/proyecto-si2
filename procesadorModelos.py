@@ -56,7 +56,7 @@ def imprimir_tabla(n_model, label, model, testX, testy, y_test, y_pred, epochs, 
 
 
 # Main()
-categorias = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
+categorias = [0, 1, 2, 3, 4]
 trainX, trainy, testX, testy = get_data(categorias)
 
 # modeloA

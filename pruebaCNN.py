@@ -5,8 +5,11 @@ from Prediction import Prediccion
 
 
 def pruebaUnitaria(categoria, id, modelo):
-    categorias = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
-    categorias = list(map(lambda c: f'Carta {c}', categorias))
+    # categorias = [0, 1, 2, 3, 4]
+    # categorias = list(map(lambda c: f'Clase {c}', categorias))
+
+    categorias = ["Llave puerta", "Tijeras",
+                  "Máquina de afeitar", "Bisturí", "Cepillo de dientes"]
 
     ancho = alto = 128
     miModeloCNN = Prediccion(f"models/{modelo}.h5", ancho, alto)
@@ -24,41 +27,18 @@ def pruebaUnitaria(categoria, id, modelo):
     cv2.destroyAllWindows()
 
 
-def sumarCartas(imagen, figuras, modelo):
+def obtenerClase(imagen, figuras, modelo):
     img = imagen.copy()
-    cartas = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
+    clases = [0, 1, 2, 3, 4]
 
     ancho = alto = 128
     miModeloCNN = Prediccion(f"models/{modelo}.h5", ancho, alto)
 
-    suma = 0
-    if len(figuras) == 4:
-        # Se deben eliminar las cartas repetidas.
-        figuras = figuras[1:-1]  # Elimino la primera y la última.
+    x, y, w, h = cv2.boundingRect(figuras[0])
+    img = img[y:y+h, x:x+w]
+    index = miModeloCNN.predecir(img)
 
-        x0, y0, w0, h0 = cv2.boundingRect(figuras[0])
-        x1, y1, w1, h1 = cv2.boundingRect(figuras[1])
-
-        img0 = img[y0:y0+h0, x0:x0+w0]
-        img1 = img[y1:y1+h1, x1:x1+w1]
-
-        # Hago las predicciones con los recortes
-        index0 = miModeloCNN.predecir(img0)
-        index1 = miModeloCNN.predecir(img1)
-
-        suma = cartas[index0] + cartas[index1]
-        print(f'Cartas: {cartas[index0]} & {cartas[index1]}')
-    elif len(figuras) == 2:
-        figuras.pop()
-        x0, y0, w0, h0 = cv2.boundingRect(figuras[0])
-        img0 = img[y0:y0+h0, x0:x0+w0]
-        index0 = miModeloCNN.predecir(img0)
-        suma = cartas[index0]
-        print(f'Carta: {cartas[index0]}')
-    else:
-        print(f"La cantidad de figuras no permitida: {len(figuras)}")
-
-    return suma
+    return clases[index]
 
 
 def calcularAreas(figuras):
@@ -126,12 +106,12 @@ def capturarImagen(cam, modelo, auto=0):
         k = cv2.waitKey(10) & 0xFF
 
         if k == 112:
-            suma = sumarCartas(imagen, figuras, modelo)
+            suma = obtenerClase(imagen, figuras, modelo)
             acumulado += suma
         if auto > 0:
             autoCont += 1
             if(autoCont >= auto):
-                suma = sumarCartas(imagen, figuras, modelo)
+                suma = obtenerClase(imagen, figuras, modelo)
                 acumulado += suma
                 autoCont = 0
 
@@ -149,7 +129,7 @@ def capturarImagen(cam, modelo, auto=0):
 
 
 # Main()
-cam = 1  # 0 Local & 1 DroidCam.
-capturarImagen(cam, "modeloC")
+# cam = 1  # 0 Local & 1 DroidCam.
+# capturarImagen(cam, "modeloC")
 
-# pruebaUnitaria(10, 5, "modeloC")
+pruebaUnitaria(4, 5, "modeloC")

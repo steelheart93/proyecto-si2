@@ -15,12 +15,12 @@ def mostrarImagen(imagen, time=25):
 # Carga los datos de entrenamiento y pruebas
 def cargarDatos(train, categorias, ancho, alto):
     subcarpeta = "train" if train else "test"
-    limite = 80 if train else 40
+    limite = 30 if train else 10
 
     imagenesCargadas = []
     valorEsperado = []
     for categoria in categorias:
-        for id in range(1, limite + 1):
+        for id in range(0, limite):
             ruta = f'dataset/{subcarpeta}/{categoria}/{categoria}_{id}.jpg'
             # print(ruta)
 
