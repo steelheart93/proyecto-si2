@@ -38,7 +38,7 @@ def calcularAreas(figuras):
 
 def capturarImagen(cam, num, train, auto):
     cont = 0  # Contador de captura automatica.
-    id = 1  # Contador de capturas.
+    id = 0  # Contador de capturas.
     video = cv2.VideoCapture(cam)
     subcarpeta = "train" if train else "test"
     limite = 80 if train else 40
@@ -68,7 +68,7 @@ def capturarImagen(cam, num, train, auto):
             dilated, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
 
         # Ignorar contornos pequeños, factor de areaMin.
-        areaMin = 5000
+        areaMin = 30000
         areas = calcularAreas(contours)
 
         i = 0  # Recorrer contornos.
@@ -93,7 +93,7 @@ def capturarImagen(cam, num, train, auto):
 
                     if auto > 0:
                         cont += 1
-                        if(cont >= auto):
+                        if(cont > auto):
                             recortar(subcarpeta, imagen, figura, num, id)
                             id += 1
                             cont = 0
@@ -119,9 +119,9 @@ def capturarImagen(cam, num, train, auto):
 
 
 # Main()
-num = 12  # Número de imagen.
+num = 4  # Número de imagen.
 
 cam = 1  # 0 Local & 1 DroidCam.
-train = 0  # 0 Test & 1 Train.
+train = 1  # 0 Test & 1 Train.
 auto = 0  # Velocidad de captura automática.
 capturarImagen(cam, num, train, auto)
